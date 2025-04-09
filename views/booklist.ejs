@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>books</title>
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+    <link rel="stylesheet" href="/myui.css">
+</head>
+
+<body>
+    <header>
+        <h4>My Books</h4>
+        <a href='/books'>home</a> 
+        <% if(typeof adminId  !== "undefined") { %>
+            | <a href='/edit'>edit books</a> | <a href='/logout'>logout</a> | user: <%= adminId %>
+        <% } %>
+    </header>
+
+    <main class="myBooks">
+    <%  books.forEach( (bk) => {  %>   
+        <blockquote class="book">
+            <div>
+                <%= bk.title %>
+                <cite>by: <%= bk.author %></cite>
+            </div>
+            <a href="/book/<%=bk.id%>">view</a>
+        </blockquote>
+    <% }); %>
+    </main>
+
+</body>
+</html>

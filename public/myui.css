@@ -1,0 +1,22 @@
+.myBooks {
+    display: flex; 
+    flex-wrap: wrap;
+}
+
+.book{
+    flex-grow: 1; 
+    flex-basis: 25%; 
+    margin: 10px; 
+    min-height: 120px;   
+    display: flex;
+    flex-direction: column; 
+    justify-content: space-between;
+}
+
+.txtcentre{
+    text-align: center;
+}
+
+.genres{
+    min-height:175px;
+}

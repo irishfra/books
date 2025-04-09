@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>books edit list</title>
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+    <link rel="stylesheet" href="/myui.css">
+</head>
+<body>
+    <header>
+        <h4>My Books edit</h4>
+        <a href='/books'>home</a> | <a href='/logout'>logout</a>
+    </header>
+
+    <table>
+        <% books.forEach( (bk)=> { %>  
+            <tr>
+                <td><%= bk.title %> <cite><%= bk.author %></cite></td>
+                <td class="txtcentre">
+                    <a href='/editbook/<%= bk.id %>'>edit</a>
+                </td>
+                <td style="text-align: center;"> delete </td>
+            </tr>
+        <% });  %>
+</table>
+</body>
+</html>

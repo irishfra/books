@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>book edit</title>
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+</head>
+<body>
+    <header>
+        <h4>Edit Book</h4>
+        <a href='/edit'>edit books</a> | <a href='/logout'>logout</a>
+    </header>
+    <form action="/editbook" method="POST">
+        <p>
+            <label>Book id:</label>
+            <input type="text" name="id_field" readonly value="<%= book.id %>">
+            <label>Admin id:</label>
+            <input type="text" name="admin_field" readonly value="<%= adminId %>">
+            <label>Book title:</label>
+            <input type="text" name="title_field" value="<%= book.title %>">
+            <label>Book language:</label>
+            <select name="lang_field">
+                <% lang.forEach( (item) => { %>
+                  <option value="<%= item.id %>"
+                     <% if(item.id === book.lang_id) { %> 
+                        selected 
+                     <% } %>
+                   >
+                     <%= item.language %>
+                  </option>
+                <%  });  %>
+            </select> 
+            <label>Book genre:</label>
+            <select class="genres" name="genre_field[]" multiple required>
+                <% types.forEach( (item) => { %>
+                      <option value="<%= item.id %>"><%= item.genre %></option>
+                <% }) %>
+            </select>
+        </p>
+        <input type="submit" value="update">
+    </form>
+    
+</body>
+</html>

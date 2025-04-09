@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>books</title>
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+    <link rel="stylesheet" href="/myui.css">
+</head>
+
+<body>
+    <header>
+        <h4>My Books</h4>
+        <a href='/books'>home</a> | <a href='/logout'>logout</a>
+    </header>
+
+    <div> 
+        <% books.forEach( (bk)=>{ %>            
+                <div class="bookOne">
+                   <h2><%= bk.title %></h2>  
+                   <span>
+                        <% genres.forEach(type => { %>
+                             <%= type.genre %>  
+                        <% }); %>
+                    </span>
+                    <img src="<%=bk.img_uri%>" alt="">
+                    <cite>by: <%= bk.author %></cite>
+                    <cite>edited: <%= bk.edit_id %></cite>
+                    <cite>language: <%= bk.language %> </cite>
+                    <div>
+                         <a href="/books/">back</a>
+                    </div>  
+                </div> 
+        <% }); %>
+    </div>
+
+</body>
+</html>
